@@ -1,0 +1,97 @@
+\documentclass[a4paper]{article}
+
+% \usepackage[utf8]{inputenc}
+% \usepackage[T2A]{fontenc}
+% \usepackage[english,russian]{babel}
+% компилировать xelatex или lualatex
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+
+\setmainfont{Times New Roman} % или любой установленный шрифт
+
+\usepackage[left=25mm, top=20mm, right=25mm, bottom=30mm, nohead, nofoot]{geometry}
+
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[unicode,colorlinks=true]{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=cyan,
+  filecolor=magenta
+}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{МС}
+\fancyfoot[R]{\thepage}
+\headsep=10mm
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{amsmath}
+\newcommand{\Var}{\operatorname{Var}}
+
+% --- Авто-нумерация семинаров ---
+\newcounter{seminar}
+\newcommand{\seminar}[1]{%
+  \refstepcounter{seminar}%
+  \section{Семинар \theseminar. #1}%
+}
+
+\begin{document}
+
+% --- Титульник ---
+\begin{titlepage}
+\begin{center}
+НИУ ВШЭ
+\end{center}
+
+\vspace{8em}
+
+\begin{center}
+\Large Теория вероятностей и математическая статистика
+\end{center}
+
+\vspace{2em}
+
+\begin{center}
+\textsc{\textbf{\Large Математическая статистика}}
+\end{center}
+
+\vspace{6em}
+
+\begin{center}
+Студент:\hspace{4cm}Лебедев Андрей Андреевич БПИ234
+\end{center}
+
+\vspace{\fill}
+
+\begin{center}
+Москва \\ 2026
+\end{center}
+\end{titlepage}
+
+% --- Оглавление ---
+\tableofcontents
+\newpage
+
+% --- Пример структуры семинаров ---
+\seminar{20.01.2026}
+% \input{seminars/sem01.tex}
+\seminar{27.01.2026}
+\input{seminars/sem02.tex}
+\seminar{03.02.2026}
+\input{seminars/sem03.tex}
+
+\end{document}

@@ -1,0 +1,57 @@
+### LaTeX auxiliary files ###
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.blg
+*.bbl
+*.idx
+*.ilg
+*.ind
+*.glg
+*.glo
+*.gls
+*.ist
+*.acn
+*.acr
+*.alg
+*.xdy
+*.lol
+*.thm
+*.dvi
+
+### Build directories (ignore everything except PDF) ###
+out/*
+!out/*.pdf
+
+### Temporary/editor files ###
+*~
+*.swp
+*.swo
+*.tmp
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+
+### VS Code ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+### Latexmk ###
+latexmkrc

@@ -1,0 +1,266 @@
+\subsubsection{Задача 1 (вариационный ряд, частоты, ЭФР, моменты)}
+
+\textbf{Дана выборка} (объём $n=25$):
+\[
+9,10,10,11,8,8,8,11,8,7,7,8,8,7,10,11,8,10,7,10,8,10,9,8,10.
+\]
+
+\textbf{Решение.}
+
+\medskip
+\textbf{1) Вариационный ряд.}
+Отсортируем выборку по возрастанию:
+\[
+7,7,7,7,\ 
+8,8,8,8,8,8,8,8,8,\ 
+9,9,\ 
+10,10,10,10,10,10,10,\ 
+11,11,11.
+\]
+
+\medskip
+\textbf{2) Статистическое распределение (частоты и относительные частоты).}
+
+Различные значения: $7,8,9,10,11$. Подсчитаем частоты $n_i$ и относительные частоты
+$p_i = \dfrac{n_i}{n}$:
+
+\[
+\begin{array}{c|ccccc|c}
+x_i & 7 & 8 & 9 & 10 & 11 & \text{Итого}\\
+\hline
+n_i & 4 & 9 & 2 & 7 & 3 & 25\\
+\hline
+p_i & \frac{4}{25} & \frac{9}{25} & \frac{2}{25} & \frac{7}{25} & \frac{3}{25} & 1
+\end{array}
+\]
+
+(Численно: $0.16,\ 0.36,\ 0.08,\ 0.28,\ 0.12$.)
+
+\medskip
+\textbf{3) Полигон частот и полигон относительных частот.}
+
+Полигон частот строится по точкам $(x_i,n_i)$ и соединением их отрезками:
+\[
+(7,4),\ (8,9),\ (9,2),\ (10,7),\ (11,3).
+\]
+
+Полигон относительных частот строится по точкам $(x_i,p_i)$:
+\[
+\left(7,\frac{4}{25}\right),\ 
+\left(8,\frac{9}{25}\right),\ 
+\left(9,\frac{2}{25}\right),\ 
+\left(10,\frac{7}{25}\right),\ 
+\left(11,\frac{3}{25}\right).
+\]
+
+\medskip
+\textbf{4) Эмпирическая функция распределения $F_n(x)$.}
+
+По определению:
+\[
+F_n(x)=\frac{1}{n}\sum_{i=1}^n \mathbf{1}\{X_i\le x\}.
+\]
+
+Накопленные частоты:
+\[
+\#\{X_i\le 7\}=4,\quad
+\#\{X_i\le 8\}=13,\quad
+\#\{X_i\le 9\}=15,\quad
+\#\{X_i\le 10\}=22,\quad
+\#\{X_i\le 11\}=25.
+\]
+
+Значит,
+\[
+F_n(x)=
+\begin{cases}
+0, & x<7,\\[2mm]
+\dfrac{4}{25}, & 7\le x<8,\\[2mm]
+\dfrac{13}{25}, & 8\le x<9,\\[2mm]
+\dfrac{15}{25}, & 9\le x<10,\\[2mm]
+\dfrac{22}{25}, & 10\le x<11,\\[2mm]
+1, & x\ge 11.
+\end{cases}
+\]
+
+\medskip
+\textbf{5) Эмпирические моменты: $a_1$ и $m_2$.}
+
+Эмпирический начальный момент первого порядка:
+\[
+a_1=\frac{1}{n}\sum_{i=1}^n X_i.
+\]
+Сумма наблюдений равна $221$, поэтому
+\[
+\boxed{\ a_1=\frac{221}{25}=8.84\ }.
+\]
+
+Второй центральный момент (эмпирический):
+\[
+m_2=\frac{1}{n}\sum_{i=1}^n (X_i-\bar X)^2,
+\qquad \bar X=a_1.
+\]
+Удобно считать по формуле
+\[
+m_2=\overline{X^2}-\bar X^2,
+\qquad
+\overline{X^2}=\frac{1}{n}\sum_{i=1}^n X_i^2.
+\]
+Здесь $\sum X_i^2=1997$, значит $\overline{X^2}=\dfrac{1997}{25}$ и
+\[
+m_2=\frac{1997}{25}-\left(\frac{221}{25}\right)^2
+=\frac{1084}{625}\approx 1.7344.
+\]
+\[
+\boxed{\ m_2=\frac{1084}{625}\approx 1.7344\ }.
+\]
+
+
+\medskip
+\textbf{График эмпирической функции распределения.}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=left,
+    xlabel={$x$}, ylabel={$F_n(x)$},
+    ymin=0, ymax=1.05,
+    xmin=6.5, xmax=11.5,
+    ytick={0,0.16,0.52,0.60,0.88,1},
+    yticklabels={$0$,$\frac{4}{25}$,$\frac{13}{25}$,$\frac{15}{25}$,$\frac{22}{25}$,$1$},
+    xtick={7,8,9,10,11}
+]
+\addplot+[const plot, mark=none] coordinates {
+    (6.5,0) (7,4/25) (8,13/25) (9,15/25) (10,22/25) (11,1) (11.5,1)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Полигон частот.}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=left,
+    xlabel={$x$}, ylabel={$n_i$},
+    xmin=6.5, xmax=11.5,
+    ymin=0
+]
+\addplot+[mark=*] coordinates {(7,4) (8,9) (9,2) (10,7) (11,3)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Задача 2 (эмпирический коэффициент корреляции)}
+
+\textbf{Дано распределение двумерной случайной величины $(X,Y)$:}
+
+\[
+\begin{array}{c|cccc}
+ & X=2 & X=3 & X=4 & X=5\\
+\hline
+Y=3 & 1 & 0 & 1 & 0\\
+Y=4 & 2 & 4 & 4 & 2\\
+Y=5 & 0 & 1 & 0 & 1
+\end{array}
+\]
+
+Объём выборки: $n=16$.
+
+\medskip
+\textbf{Требуется:} найти эмпирический коэффициент корреляции $r_{xy}$.
+
+\medskip
+\textbf{Решение.}
+
+Эмпирический коэффициент корреляции определяется формулой
+\[
+r_{xy}=\frac{\overline{XY}-\bar X\,\bar Y}
+{\sqrt{(\overline{X^2}-\bar X^2)(\overline{Y^2}-\bar Y^2)}}.
+\]
+
+\medskip
+\textbf{1) Найдём эмпирические средние $\bar X$ и $\bar Y$.}
+
+Суммарные частоты по $X$:
+\[
+n_X(2)=3,\quad n_X(3)=5,\quad n_X(4)=5,\quad n_X(5)=3.
+\]
+Тогда
+\[
+\bar X=\frac{2\cdot3+3\cdot5+4\cdot5+5\cdot3}{16}
+=\frac{56}{16}=3.5.
+\]
+
+Суммарные частоты по $Y$:
+\[
+n_Y(3)=2,\quad n_Y(4)=12,\quad n_Y(5)=2.
+\]
+Тогда
+\[
+\bar Y=\frac{3\cdot2+4\cdot12+5\cdot2}{16}
+=\frac{64}{16}=4.
+\]
+
+\medskip
+\textbf{2) Найдём $\overline{XY}$.}
+
+\[
+\overline{XY}
+=\frac{1}{16}\sum_{x,y} x y \cdot n_{xy}.
+\]
+
+Подсчёт по таблице:
+\[
+\begin{aligned}
+\sum x y\, n_{xy}
+&=(2\cdot3)\cdot1+(4\cdot3)\cdot1\\
+&\quad+(2\cdot4)\cdot2+(3\cdot4)\cdot4+(4\cdot4)\cdot4+(5\cdot4)\cdot2\\
+&\quad+(3\cdot5)\cdot1+(5\cdot5)\cdot1\\
+&=226.
+\end{aligned}
+\]
+Отсюда
+\[
+\overline{XY}=\frac{226}{16}=14.125.
+\]
+
+\medskip
+\textbf{3) Найдём дисперсии $X$ и $Y$.}
+
+\[
+\overline{X^2}
+=\frac{2^2\cdot3+3^2\cdot5+4^2\cdot5+5^2\cdot3}{16}
+=\frac{212}{16}=13.25,
+\]
+\[
+\Var(X)=13.25-3.5^2=1.
+\]
+
+\[
+\overline{Y^2}
+=\frac{3^2\cdot2+4^2\cdot12+5^2\cdot2}{16}
+=\frac{260}{16}=16.25,
+\]
+\[
+\Var(Y)=16.25-4^2=0.25.
+\]
+
+\medskip
+\textbf{4) Коэффициент корреляции.}
+
+\[
+r_{xy}
+=\frac{14.125-3.5\cdot4}{\sqrt{1\cdot0.25}}
+=\frac{0.125}{0.5}
+=\boxed{0.25}.
+\]
+
+\medskip
+\textbf{Ответ:}
+\[
+\boxed{r_{xy}=0.25.}
+\]
+
+
+\subsection{Замечания}
+Уточнить ответ во второй
